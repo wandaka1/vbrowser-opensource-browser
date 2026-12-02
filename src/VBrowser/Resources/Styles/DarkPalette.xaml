@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="VBrowser.Resources.Styles.DarkPalette">
+ <Color x:Key="ToolbarBackground">#242D3D</Color><Color x:Key="TabStripBackground">#171C28</Color>
+ <Color x:Key="TabActiveBackground">#30394B</Color><Color x:Key="TabInactiveBackground">#171C28</Color>
+ <Color x:Key="AddressBackground">#354054</Color><Color x:Key="CanvasBackground">#1D2533</Color>
+ <Color x:Key="TextPrimary">#F0F4FC</Color><Color x:Key="TextSecondary">#A9B8CC</Color><Color x:Key="TextDisabled">#7E8CA3</Color>
+ <Color x:Key="ChromeBorder">#39465A</Color><Color x:Key="Accent">#2684FF</Color><Color x:Key="Danger">#F04452</Color>
+ <Color x:Key="HoverBackground">#3D4A60</Color><Color x:Key="PressedBackground">#485B77</Color>
+ <Color x:Key="ButtonBackground">#30394B</Color><Color x:Key="DialogBackground">#242D3D</Color>
+ <SolidColorBrush x:Key="ChromeBorderBrush" Color="{StaticResource ChromeBorder}"/><SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}"/>
+ <FileImageSource x:Key="BrandImage" File="brand_mark.png"/>
+ <x:Double x:Key="BrandImageWidth">48</x:Double><x:Double x:Key="BrandImageHeight">48</x:Double><x:Boolean x:Key="ShowBrandCaption">False</x:Boolean>
+</ResourceDictionary>

@@ -1,0 +1,14 @@
+VBrowser for Windows
+
+Installs for the current Windows user without requiring administrator rights.
+Includes the .NET and Windows App SDK runtimes. If Microsoft WebView2 is missing,
+setup downloads and installs it using Microsoft's signed Evergreen bootstrapper;
+internet access is required for that step.
+
+This development installer is not code-signed. It does not install certificates,
+change certificate trust settings, or disable Windows protection. Organization
+policies may require a trusted code-signing certificate before it can run.
+
+Existing browsing data and settings are not bundled into this installer.
+Uninstall removes installed application files and shortcuts, preserving user data.
+The installer does not change the default browser or PDF application.

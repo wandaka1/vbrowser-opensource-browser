@@ -1,0 +1,4 @@
+* text=auto
+*.png binary
+*.ico binary
+src/VBrowser/Resources/Raw/THIRD_PARTY_NOTICES.txt -whitespace

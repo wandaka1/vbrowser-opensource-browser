@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFrameworks>net10.0-android;net10.0-windows10.0.19041.0</TargetFrameworks>
+  <OutputType>Exe</OutputType><RootNamespace>VBrowser</RootNamespace><UseMaui>true</UseMaui><SingleProject>true</SingleProject>
+  <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  <ApplicationTitle>VBrowser</ApplicationTitle><ApplicationId>com.vbrowser.lite</ApplicationId>
+  <Version>1.1.0</Version>
+  <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion><ApplicationVersion>36</ApplicationVersion>
+  <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols><Deterministic>true</Deterministic><FileVersion>$(Version).0</FileVersion>
+  <WindowsPackageType>None</WindowsPackageType>
+  <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26.0</SupportedOSPlatformVersion>
+  <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+  <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+  <ApplicationIcon Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">Resources\AppIcon\vbrowser.ico</ApplicationIcon>
+ </PropertyGroup>
+ <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+  <RuntimeIdentifiers>android-arm;android-arm64;android-x86;android-x64</RuntimeIdentifiers>
+  <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  <UseDefaultPublishRuntimeIdentifier>false</UseDefaultPublishRuntimeIdentifier>
+  <AndroidPackageFormats>apk</AndroidPackageFormats>
+ </PropertyGroup>
+ <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' and '$(Configuration)' == 'Release'">
+  <Optimize>true</Optimize>
+  <RunAOTCompilation>true</RunAOTCompilation>
+  <AndroidEnableProfiledAot>true</AndroidEnableProfiledAot>
+ </PropertyGroup>
+ <ItemGroup>
+  <MauiIcon Include="Resources\AppIcon\appicon.png" BaseSize="256,256" Color="Transparent" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android'" />
+  <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\foreground.png" ForegroundScale="1" Color="#102A43" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+  <MauiSplashScreen Include="Resources\Splash\splash.png" Color="#FFFFFF" BaseSize="128,128" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android'" />
+  <MauiSplashScreen Include="Resources\Splash\splash.png" Color="#F8FAFD" BaseSize="108,108" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+  <MauiImage Include="Resources\Images\*" />
+  <MauiAsset Include="Resources\Raw\THIRD_PARTY_NOTICES.txt" LogicalName="THIRD_PARTY_NOTICES.txt" />
+  <MauiAsset Include="..\..\LICENSE" LogicalName="LICENSE" />
+  <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.0" />
+  <ProjectReference Include="..\VBrowser.Core\VBrowser.Core.csproj" GlobalPropertiesToRemove="TargetFrameworks;RuntimeIdentifier;RuntimeIdentifiers;SelfContained" />
+ </ItemGroup>
+ <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+  <Content Include="Resources\Raw\THIRD_PARTY_NOTICES.txt" Link="THIRD_PARTY_NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  <Content Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  <Content Include="Resources\AppIcon\vbrowser.ico" Link="Assets\vbrowser.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  <Content Include="Resources\Images\brand_mark.png" Link="Assets\vbrowser.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  <Content Include="Platforms\Windows\Assets\pdf.ico" Link="Assets\pdf.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  <Content Include="Platforms\Windows\Assets\pdf.png" Link="Assets\pdf.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+ </ItemGroup>
+</Project>
