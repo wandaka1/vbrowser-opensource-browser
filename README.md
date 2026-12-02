@@ -10,6 +10,8 @@ Features include tabs, private browsing, downloads, bookmarks, website shortcuts
 
 Get Windows x64 and Android ARM64 packages from [Releases](https://github.com/wandaka1/vbrowser-opensource-browser/releases). Verify downloads against the release's SHA256SUMS.txt.
 
+The Windows installer is not Authenticode-signed. The public Android APK uses a dedicated release signing key; uninstall earlier test-signed builds before installing it (uninstalling removes app data). Subsequent public releases must retain that release identity to update in place.
+
 ## Build
 
 Install the .NET SDK specified in global.json and the .NET MAUI Android and Windows workloads. Windows builds require Windows 10/11 and the Windows SDK. Android builds require Android SDK API 36 and a supported JDK (21).
@@ -37,6 +39,8 @@ dotnet build src/VBrowser/VBrowser.csproj -c Release -f net10.0-android -r andro
 ```
 
 Local Android builds use the development signing identity unless you configure release signing. For distribution, use your own private release keystore and MSBuild's AndroidKeyStore, AndroidSigningKeyStore, AndroidSigningKeyAlias, AndroidSigningKeyPass and AndroidSigningStorePass properties. Keep keys and passwords outside Git; use secret environment/file providers supported by the Android SDK tooling. Do not commit signing credentials or upload them with release assets.
+
+If signing an unsigned APK manually, first run Android Build Tools' `zipalign -f -P 16 4 unsigned.apk aligned.apk`, then sign aligned.apk using apksigner. Verify with `zipalign -c -P 16 4 final.apk` and `apksigner verify --verbose final.apk`.
 
 ## Contributions and security
 
